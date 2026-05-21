@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Данил — Галерея Ужаса</title>
+<link href="https://fonts.googleapis.com/css2?family=Creepster&family=Cinzel:wght@400;600;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080608;
+    --surface: #0f0b10;
+    --surface2: #160f18;
+    --red: #8b0000;
+    --red2: #c0392b;
+    --red-glow: rgba(139,0,0,0.3);
+    --gold: #c9a84c;
+    --text: #e8ddd0;
+    --muted: #6b5a50;
+    --border: rgba(139,0,0,0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Crimson Text', serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* ===== CUSTOM CURSOR — фонарик ===== */
+  .cursor-light {
+    position: fixed;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,220,150,0.08) 0%, rgba(255,180,80,0.04) 30%, transparent 70%);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 9999;
+    transition: opacity 0.3s;
+  }
+
+  .cursor-dot {
+    position: fixed;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(255,180,80,0.7);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 10000;
+    box-shadow: 0 0 12px rgba(255,180,80,0.5);
+  }
+
+  /* ===== NOISE TEXTURE ===== */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 1; opacity: 0.5;
+  }
+
+  /* ===== LIGHTNING FLASH ===== */
+  .lightning {
+    position: fixed; inset: 0; background: rgba(200,200,255,0.03);
+    pointer-events: none; z-index: 2;
+    animation: lightning 8s infinite;
+  }
+
+  @keyframes lightning {
+    0%, 94%, 96%, 98%, 100% { opacity: 0; }
+    95% { opacity: 1; }
+    97% { opacity: 0.5; }
+    99% { opacity: 0.8; }
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 20px 56px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: linear-gradient(to bottom, rgba(8,6,8,0.95), transparent);
+  }
+
+  .nav-logo {
+    font-family: 'Cinzel', serif; font-size: 16px; font-weight: 900;
+    color: var(--gold); letter-spacing: 0.2em; text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none; font-family: 'Cinzel', serif;
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--red2); }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; position: relative;
+    padding: 100px 24px 60px;
+    overflow: hidden;
+  }
+
+  /* Dripping blood from top */
+  .blood-drips {
+    position: absolute; top: 0; left: 0; right: 0; height: 120px;
+    display: flex; gap: 0; pointer-events: none;
+  }
+
+  .drip {
+    position: absolute; top: 0;
+    width: 4px;
+    background: linear-gradient(to bottom, var(--red), var(--red2));
+    border-radius: 0 0 50% 50%;
+    animation: drip linear infinite;
+    transform-origin: top center;
+  }
+
+  @keyframes drip {
+    0% { height: 0; opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { height: 80px; opacity: 0; }
+  }
+
+  .hero-eyeball {
+    font-size: 64px; margin-bottom: 24px;
+    animation: eyeFloat 4s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px var(--red));
+    position: relative; z-index: 2;
+  }
+
+  @keyframes eyeFloat {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-14px) rotate(3deg); }
+  }
+
+  .hero-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(36px, 8vw, 88px); font-weight: 900;
+    line-height: 1.0; color: var(--text);
+    text-shadow: 0 0 40px var(--red-glow), 0 0 80px rgba(139,0,0,0.15);
+    letter-spacing: 0.08em; position: relative; z-index: 2;
+    animation: titleFlicker 6s infinite;
+  }
+
+  @keyframes titleFlicker {
+    0%, 89%, 91%, 93%, 100% { opacity: 1; }
+    90% { opacity: 0.7; }
+    92% { opacity: 0.9; }
+  }
+
+  .hero-title .red { color: var(--red2); }
+
+  .hero-sub {
+    font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: 0.3em;
+    text-transform: uppercase; color: var(--gold); margin-top: 12px;
+    position: relative; z-index: 2; opacity: 0.8;
+  }
+
+  .hero-desc {
+    font-family: 'Crimson Text', serif; font-style: italic;
+    font-size: 18px; color: var(--muted); max-width: 500px;
+    line-height: 1.7; margin-top: 24px; position: relative; z-index: 2;
+  }
+
+  .hero-scroll {
+    position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: var(--muted); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    font-family: 'Cinzel', serif;
+  }
+
+  .hero-scroll-line {
+    width: 1px; height: 48px;
+    background: linear-gradient(to bottom, var(--red2), transparent);
+    animation: scrollPulse 2s infinite;
+  }
+
+  @keyframes scrollPulse { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+  /* ===== GALLERY ===== */
+  .gallery-section {
+    padding: 100px 0 80px;
+    position: relative; z-index: 2;
+    overflow: hidden;
+  }
+
+  .gallery-inner { position: relative; }
+
+  .gallery-header {
+    margin: 0 56px 28px;
+    display: flex; align-items: baseline; justify-content: space-between;
+    border-bottom: 1px solid var(--border); padding-bottom: 20px;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .gallery-header h2 { font-family: 'Cinzel', serif; font-size: clamp(22px, 3vw, 36px); font-weight: 900; color: var(--text); letter-spacing: 0.1em; }
+  .gallery-header span { font-size: 12px; color: var(--muted); letter-spacing: 0.15em; font-family: 'Cinzel', serif; text-transform: uppercase; }
+
+  /* scroll hint */
+  .gallery-scroll-hint {
+    display: flex; align-items: center; gap: 10px;
+    margin: 0 56px 14px;
+    font-family: 'Cinzel', serif; font-size: 10px;
+    color: var(--muted); letter-spacing: 0.18em; text-transform: uppercase;
+    animation: hintPulse 2.5s ease-in-out infinite;
+  }
+  @keyframes hintPulse { 0%,100%{opacity:0.35} 50%{opacity:1} }
+  .hint-arrows { display:flex; gap:4px; }
+  .hint-arrow { width:16px; height:2px; background:var(--red2); border-radius:2px; }
+  .hint-arrow:nth-child(2){opacity:.5} .hint-arrow:nth-child(3){opacity:.2}
+
+  /* nav + counter row */
+  .gallery-controls {
+    display: flex; justify-content: space-between; align-items: center;
+    margin: 0 56px 16px;
+  }
+  .gallery-counter {
+    font-family: 'Cinzel', serif; font-size: 11px;
+    color: var(--muted); letter-spacing: 0.15em;
+  }
+  .gallery-counter span { color: var(--gold); }
+  .gallery-nav { display: flex; gap: 10px; }
+  .gallery-nav-btn {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--surface); border: 1px solid var(--border);
+    color: var(--text); font-size: 15px; cursor: none;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.3s;
+  }
+  .gallery-nav-btn:hover { background: var(--red); border-color: var(--red2); box-shadow: 0 0 20px var(--red-glow); }
+
+  /* fade edges */
+  .gallery-track-wrap { position: relative; }
+  .gallery-track-wrap::before,
+  .gallery-track-wrap::after {
+    content: ''; position: absolute; top: 0; bottom: 40px; width: 120px;
+    z-index: 4; pointer-events: none;
+  }
+  .gallery-track-wrap::before { left:0; background: linear-gradient(to right, var(--bg) 20%, transparent); }
+  .gallery-track-wrap::after  { right:0; background: linear-gradient(to left,  var(--bg) 20%, transparent); }
+
+  /* SCROLL TRACK */
+  .gallery-grid {
+    display: flex; gap: 28px;
+    padding: 32px 160px 44px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    cursor: grab;
+    align-items: center;
+  }
+  .gallery-grid:active { cursor: grabbing; }
+  .gallery-grid::-webkit-scrollbar { height: 3px; }
+  .gallery-grid::-webkit-scrollbar-track { background: var(--surface); border-radius: 2px; }
+  .gallery-grid::-webkit-scrollbar-thumb { background: var(--red); border-radius: 2px; }
+
+  /* ART CARDS — cinema focus effect */
+  .art-card {
+    position: relative; overflow: hidden; border-radius: 6px;
+    background: var(--surface);
+    border: 1px solid rgba(139,0,0,0.15);
+    cursor: none;
+    flex-shrink: 0;
+    scroll-snap-align: center;
+    width: 300px; height: 420px;
+    transition: all 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    /* dim all cards by default */
+    filter: brightness(0.42) saturate(0.4) blur(0.5px);
+    transform: scale(0.86) translateY(10px);
+  }
+
+  /* active/focused card — full brightness, bigger, glowing */
+  .art-card.active {
+    filter: brightness(1) saturate(1) blur(0px);
+    transform: scale(1.08) translateY(0px);
+    border-color: var(--red2);
+    box-shadow:
+      0 0 0 1px rgba(192,57,43,0.5),
+      0 28px 80px rgba(139,0,0,0.55),
+      0 0 140px rgba(139,0,0,0.18);
+    z-index: 10;
+  }
+
+  .art-card:hover:not(.active) {
+    filter: brightness(0.65) saturate(0.65) blur(0px);
+    transform: scale(0.92) translateY(5px);
+  }
+
+  /* artwork area fills card */
+  .art-frame {
+    position: relative; overflow: hidden;
+    width: 100%; height: 100%;
+  }
+
+  /* Placeholder artwork — SVG drawings */
+  .art-placeholder {
+    width: 100%; height: 100%; min-height: inherit;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 72px; position: relative;
+    background: var(--surface2);
+    /* Photo slot comment */
+  }
+
+  /* Photo insert instructions */
+  .art-placeholder img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  }
+
+  /* Animated overlays on each card */
+  .art-anim { position: absolute; inset: 0; pointer-events: none; }
+
+  /* Card 1: Lightning */
+  .anim-lightning {
+    background: transparent;
+    animation: cardLightning 5s infinite;
+  }
+  @keyframes cardLightning {
+    0%, 88%, 92%, 100% { background: transparent; }
+    89% { background: rgba(200,200,255,0.08); }
+    91% { background: transparent; }
+  }
+
+  /* Card 2: Fog */
+  .anim-fog {
+    background: radial-gradient(ellipse at 50% 100%, rgba(100,80,80,0.3) 0%, transparent 60%);
+    animation: fogFloat 6s ease-in-out infinite;
+  }
+  @keyframes fogFloat {
+    0%, 100% { transform: translateY(0) scaleX(1); opacity: 0.6; }
+    50% { transform: translateY(-20px) scaleX(1.1); opacity: 1; }
+  }
+
+  /* Card 3: Glowing eyes */
+  .anim-eyes::before, .anim-eyes::after {
+    content: ''; position: absolute;
+    width: 12px; height: 8px; border-radius: 50%;
+    background: var(--red2);
+    box-shadow: 0 0 16px var(--red2), 0 0 32px var(--red);
+    animation: eyeGlow 3s ease-in-out infinite;
+    top: 40%; 
+  }
+  .anim-eyes::before { left: 35%; animation-delay: 0.3s; }
+  .anim-eyes::after { left: 55%; }
+
+  @keyframes eyeGlow {
+    0%, 100% { opacity: 0.2; transform: scaleX(1); }
+    50% { opacity: 1; transform: scaleX(1.2); }
+  }
+
+  /* Card 4: Blood drip */
+  .anim-blood::before {
+    content: '';
+    position: absolute; top: 0; left: 30%; width: 3px;
+    background: linear-gradient(to bottom, var(--red), var(--red2));
+    border-radius: 0 0 50% 50%;
+    animation: bloodDrip 4s ease-in infinite;
+  }
+  @keyframes bloodDrip {
+    0% { height: 0; opacity: 1; }
+    70% { height: 60px; opacity: 1; }
+    100% { height: 60px; opacity: 0; }
+  }
+
+  /* Card 6: Shake on hover */
+  .art-card:nth-child(6):hover .art-placeholder {
+    animation: cardShake 0.5s ease infinite;
+  }
+  @keyframes cardShake {
+    0%, 100% { transform: translate(0,0); }
+    25% { transform: translate(-2px, 1px); }
+    75% { transform: translate(2px, -1px); }
+  }
+
+  /* Card 7: Pulse glow */
+  .anim-pulse {
+    animation: glowPulse 3s ease-in-out infinite;
+  }
+  @keyframes glowPulse {
+    0%, 100% { box-shadow: inset 0 0 20px rgba(139,0,0,0); }
+    50% { box-shadow: inset 0 0 40px rgba(139,0,0,0.3); }
+  }
+
+  /* Card 8: Flicker */
+  .anim-flicker {
+    background: rgba(139,0,0,0.05);
+    animation: flickerAnim 4s infinite;
+  }
+  @keyframes flickerAnim {
+    0%, 40%, 44%, 48%, 100% { opacity: 0; }
+    41%, 46% { opacity: 1; }
+    43% { opacity: 0.5; }
+  }
+
+  /* HOVER OVERLAY — info */
+  .art-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(8,6,8,0.97) 0%, rgba(8,6,8,0.7) 50%, transparent 100%);
+    opacity: 0; transition: opacity 0.4s;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 24px;
+  }
+
+  .art-card:hover .art-overlay { opacity: 1; }
+
+  .art-title {
+    font-family: 'Cinzel', serif; font-size: 16px; font-weight: 600;
+    color: var(--text); margin-bottom: 6px; letter-spacing: 0.06em;
+  }
+
+  .art-scene { font-size: 13px; color: rgba(232,221,208,0.65); line-height: 1.5; margin-bottom: 12px; font-style: italic; }
+
+  .art-fear {
+    display: flex; gap: 4px; align-items: center;
+  }
+
+  .fear-label { font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-right: 6px; }
+  .fear-skull { font-size: 14px; opacity: 0.3; transition: opacity 0.2s; }
+  .fear-skull.active { opacity: 1; filter: drop-shadow(0 0 4px var(--red)); }
+
+  /* TOP badge */
+  .art-num {
+    position: absolute; top: 14px; left: 14px;
+    font-family: 'Cinzel', serif; font-size: 10px; font-weight: 600;
+    color: var(--gold); border: 1px solid rgba(201,168,76,0.25);
+    padding: 4px 10px; border-radius: 2px; letter-spacing: 0.12em;
+    background: rgba(8,6,8,0.6);
+    z-index: 3;
+  }
+
+  /* ===== ABOUT SECTION ===== */
+  .about-section {
+    padding: 100px 56px;
+    background: linear-gradient(135deg, var(--surface) 0%, var(--bg) 100%);
+    position: relative; z-index: 2;
+  }
+
+  .about-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+
+  .about-portrait {
+    aspect-ratio: 3/4; background: var(--surface2);
+    border-radius: 4px; border: 1px solid var(--border);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 16px; position: relative; overflow: hidden;
+  }
+
+  .about-portrait::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 80%, rgba(139,0,0,0.15) 0%, transparent 60%);
+    animation: portraitGlow 4s ease-in-out infinite;
+  }
+
+  @keyframes portraitGlow {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+
+  .about-portrait-emoji { font-size: 80px; position: relative; z-index: 1; }
+  .about-portrait-hint { font-size: 11px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; font-family: 'Cinzel', serif; position: relative; z-index: 1; }
+
+  .about-tag { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--red2); margin-bottom: 16px; }
+
+  .about-title { font-family: 'Cinzel', serif; font-size: clamp(28px, 3.5vw, 48px); font-weight: 900; color: var(--text); line-height: 1.1; margin-bottom: 24px; }
+
+  .about-text { font-size: 17px; color: rgba(232,221,208,0.75); line-height: 1.85; margin-bottom: 14px; font-style: italic; }
+
+  .about-facts { margin-top: 32px; display: flex; flex-direction: column; gap: 14px; }
+
+  .about-fact { display: flex; gap: 14px; align-items: flex-start; }
+  .fact-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+  .fact-title { font-family: 'Cinzel', serif; font-size: 13px; font-weight: 600; color: var(--gold); margin-bottom: 3px; letter-spacing: 0.06em; }
+  .fact-desc { font-size: 15px; color: var(--muted); }
+
+  /* ===== INSPIRATION FILMS ===== */
+  .films-section { padding: 80px 56px; position: relative; z-index: 2; }
+  .films-inner { max-width: 1100px; margin: 0 auto; }
+
+  .films-header { margin-bottom: 48px; }
+  .films-header h2 { font-family: 'Cinzel', serif; font-size: clamp(22px, 3vw, 36px); font-weight: 900; color: var(--text); }
+  .films-header p { font-size: 15px; color: var(--muted); font-style: italic; margin-top: 8px; }
+
+  .films-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+  .film-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 4px;
+    padding: 24px 20px; text-align: center; transition: all 0.3s;
+  }
+  .film-card:hover { border-color: var(--red2); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(139,0,0,0.2); }
+
+  .film-poster { font-size: 40px; margin-bottom: 12px; display: block; }
+  .film-title { font-family: 'Cinzel', serif; font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 6px; letter-spacing: 0.04em; }
+  .film-year { font-size: 11px; color: var(--muted); }
+  .film-inspired { font-size: 11px; color: var(--red2); margin-top: 8px; font-style: italic; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    border-top: 1px solid var(--border); padding: 48px 56px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;
+    position: relative; z-index: 2;
+  }
+
+  .footer-logo { font-family: 'Cinzel', serif; font-size: 18px; font-weight: 900; color: var(--gold); letter-spacing: 0.15em; }
+  footer p { font-size: 12px; color: var(--muted); font-family: 'Cinzel', serif; letter-spacing: 0.08em; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    .gallery-section { padding: 72px 0; }
+    .gallery-header, .gallery-scroll-hint, .gallery-controls { margin-left: 20px; margin-right: 20px; }
+    .gallery-grid { padding: 24px 60px 32px; gap: 16px; }
+    .art-card { width: 240px; height: 340px; }
+    .about-section, .films-section { padding: 72px 20px; }
+    .about-inner { grid-template-columns: 1fr; gap: 40px; }
+    .about-portrait { aspect-ratio: 16/9; }
+    .films-grid { grid-template-columns: repeat(2, 1fr); }
+    footer { padding: 32px 20px; flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Кастомный курсор-фонарик -->
+<div class="cursor-light" id="cursorLight"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- Молния -->
+<div class="lightning"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">D · A · N · I · L</a>
+  <ul class="nav-links">
+    <li><a href="#gallery">Галерея</a></li>
+    <li><a href="#about">Об авторе</a></li>
+    <li><a href="#films">Вдохновение</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <!-- Капли крови сверху -->
+  <div class="blood-drips" id="bloodDrips"></div>
+
+  <div class="hero-eyeball">👁️</div>
+
+  <h1 class="hero-title">
+    ГАЛЕРЕЯ<br><span class="red">УЖАСА</span>
+  </h1>
+  <div class="hero-sub">Данил · Художник · 3 класс · 2026</div>
+  <p class="hero-desc">
+    Он видит то, что другие боятся увидеть — и переносит это на бумагу.
+    Добро пожаловать в коллекцию, где оживают страхи.
+  </p>
+
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    войти
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section" id="gallery">
+  <div class="gallery-inner">
+    <div class="gallery-header">
+      <h2>Коллекция</h2>
+      <span>12 работ · 2026</span>
+    </div>
+
+    <div class="gallery-scroll-hint">
+      <div class="hint-arrows">
+        <div class="hint-arrow"></div>
+        <div class="hint-arrow"></div>
+        <div class="hint-arrow"></div>
+      </div>
+      листай вправо чтобы смотреть
+    </div>
+
+    <div class="gallery-controls">
+      <div class="gallery-counter">Работа <span id="galleryNum">1</span> / 12</div>
+      <div class="gallery-nav">
+        <button class="gallery-nav-btn" id="prevBtn" onclick="scrollGallery(-1)">←</button>
+        <button class="gallery-nav-btn" id="nextBtn" onclick="scrollGallery(1)">→</button>
+      </div>
+    </div>
+
+    <div class="gallery-track-wrap">
+    <div class="gallery-grid" id="galleryTrack">
+
+      <!-- Card 1 — большая, молния -->
+      <div class="art-card">
+        <div class="art-frame">
+          <div class="art-placeholder">
+            <img src="pictures/parents.png" alt="Мои родители">
+          </div>
+          <div class="art-anim anim-lightning"></div>
+          <div class="art-overlay">
+            <div class="art-title">Мои родители. Моя опора.</div>
+            <div class="art-scene">Благодаря моим родителям я могу творить!</div>
+            <div class="art-fear">
+              <span class="fear-label">Страх:</span>
+              <span class="fear-skull active">💀</span>
+              <span class="fear-skull active">💀</span>
+              <span class="fear-skull active">💀</span>
+              <span class="fear-skull active">💀</span>
+              <span class="fear-skull">💀</span>
+            </div>
+          </div>
+        </div>
+        <div class="art-num">01</div>
+      </div>
+
+      <!-- Card 2 — туман -->
+      <div class="art-card">
+        <div class="art-frame">
+          <div class="art-placeholder">
+            🌫️
+          <img src="pictures/scream.png" alt="Крик">
+          </div>
+          <div class="art-anim anim-fog"></div>
+          <div class="art-overlay">
+            <div class="art-title">Крик</div>
+            <div class="art-scene">Фигура в маске появляется из темноты, превращая обычный вечер в настоящий кошмар.</div>
+            <div class="art-fear">
+              <span class="fear-label">Страх:</span>
+              <span class="fear-skull active">💀</span>
+              <span class="fear-skull active">💀</span>
+              <span class="fear-skull active">💀</span>
+              <span class="fear-skull">💀</span>
+              <span class="fear-skull">💀</span>
+            </div>
+          </div>
+        </div>
+        <div class="art-num">02</div>
+      </div>
+
+      <!-- Card 3 — светящиеся глаза -->
+      <div class="art-card">
+        <div class="art-frame">
+          <div class="art-placeholder">
+            👀
+            <img src="pictures/billy.png" alt="Билли Вумис">
+          </div>
+          <div class="art-anim anim-eyes"></div>
+          <div class="art-overlay">
+            <div class="art-title">Билли Вумис</div>
+            <div class="art-scene">Билли Вумис стоит в полумраке, напоминая о том, что настоящий ужас может скрываться за знакомым лицом.</div>
+            <div class="art-fear">
+              <span class="fear-label">Страх:</span>
+              <span class="fear-skull active">💀</span>
+              <span class="fear-skull active">💀</span>
+              <span class="fear-skull active">💀</span>
+              <span class="fear-skull active">💀</span>
+              <span class="fear-skull active">💀</span>
+            </div>
+          </div>
+        </div>
+        <div class="art-num">03</div>
+      </div>
+
+      <!-- Card 4 — кровь -->
+      <div class="art-card">
+        <div class="art-frame">
+          <div class="art-placeholder">
+            🔪
+          <img src="pictures/it.png" alt="Пенивайз">
+          </div>
+          <div class="art-anim anim-blood"></div>
+          <div class="art-overlay">
+            <div class="art-title">Оно. Пенивайз.</div>
+            <div class="art-scene">Пеннивайз появляется из темноты с красным шаром в руке, превращая детские страхи в настоящий кошмар.</div>
+            <div class="art-fear">
+              <span class="fear-label">Страх:</span>
+              <span class="fear-skull active">💀</span>
+              <span class="fear-skull active">💀</span>
+              <span class="fear-skull active">💀</span>
+              <span class="fear-skull active">💀</span>
+              <span class="fear-skull">💀</span>
+            </div>
+          </div>
+        </div>
+        <div class="art-num">04</div>
+      </div>
+
+      <!-- Card 5 — большая, пульсирование -->
+      <div class="art-card">
+        <div class="art-frame">
+          <div class="art-placeholder">
+            🕷️
+            <img src="pictures/henry.png" alt="Генри">
+          </div>
+          <div class="art-anim anim-pulse"></div>
+          <div class="art-overlay">
+            <div class="art-title">Генри Крил</div>
+            <div class="art-scene">Холодный взгляд Генри Крила напоминает о силе, способной изменить реальность и породить страх.</div>
+            <div class="art-fear">
+              <span class="fear-label">Страх:</span>
+              <span class="fear-skull active">💀</span>
+              <span class="fear-skull active">💀</span>
+              <span class="fear-skull active">💀</span>
+              <span class="fear-skull active">💀</span>
+              <span class="fear-skull active">💀</span>
+            </div>
+          </div>
+        </div>
+        <div class="art-num">05</div>
+      </div>
+
+      <!-- Card 6 — дрожание при наведении -->
+      <div class="art-card">
+        <div class="art-frame">
+          <div class="art-placeholder">
+            👻
+            <img src="pictures/it2.png" alt="Оно">
+          </div>
+          <div class="art-overlay">
+            <div class="art-title">Оно</div>
+            <div class="art-scene">Яркий красный шарик выделяется в темноте, напоминая о присутствии Пеннивайза.</div>
+            <div class="art-fear">
+              <span class="fear-label">Страх:</span>
+              <span class="fear-skull active">💀</span>
+              <span class="fear-skull active">💀</span>
+              <span class="fear-skull active">💀</span>
+              <span class="fear-skull">💀</span>
+              <span class="fear-skull">💀</span>
+            </div>
+          </div>
+        </div>
+        <div class="art-num">06</div>
+      </div>
+
+      <!-- Card 7 — мигание -->
+      <div class="art-card">
+        <div class="art-frame">
+          <div class="art-placeholder">
+            🪦
+            <img src="pictures/gates.png" alt="выход">
+          </div>
+          <div class="art-anim anim-flicker"></div>
+          <div class="art-overlay">
+            <div class="art-title">Выход</div>
+            <div class="art-scene">    Загадочный выход притягивает взгляд, словно приглашая сделать шаг в мир тайн и мистики.</div>
+            <div class="art-fear">
+              <span class="fear-label">Страх:</span>
+              <span class="fear-skull active">💀</span>
+              <span class="fear-skull active">💀</span>
+              <span class="fear-skull active">💀</span>
+              <span class="fear-skull active">💀</span>
+              <span class="fear-skull">💀</span>
+            </div>
+          </div>
+        </div>
+        <div class="art-num">07</div>
+      </div>
+
+      <!-- Card 8 -->
+      <div class="art-card">
+        <div class="art-frame">
+          <div class="art-placeholder">
+            🎃
+            <img src="pictures/timoha.png" alt="Тимоха">
+          </div>
+          <div class="art-anim anim-fog"></div>
+          <div class="art-overlay">
+            <div class="art-title">Тимоха</div>
+            <div class="art-scene">    Тимоха - яркий персонаж, который сразу привлекает внимание своей необычной атмосферой.</div>
+            <div class="art-fear">
+              <span class="fear-label">Страх:</span>
+              <span class="fear-skull active">💀</span>
+              <span class="fear-skull active">💀</span>
+              <span class="fear-skull active">💀</span>
+              <span class="fear-skull">💀</span>
+              <span class="fear-skull">💀</span>
+            </div>
+          </div>
+        </div>
+        <div class="art-num">08</div>
+      </div>
+
+      <!-- Card 9 — широкая -->
+      <div class="art-card">
+        <div class="art-frame">
+          <div class="art-placeholder">
+            🌑
+            <!-- <img src="рисунок9.jpg" alt=""> -->
+          </div>
+          <div class="art-anim anim-lightning"></div>
+          <div class="art-overlay">
+            <div class="art-title">Кровавая луна</div>
+            <div class="art-scene">Огромная красная луна над городом. На её фоне — силуэт существа.</div>
+            <div class="art-fear">
+              <span class="fear-label">Страх:</span>
+              <span class="fear-skull active">💀</span>
+              <span class="fear-skull active">💀</span>
+              <span class="fear-skull active">💀</span>
+              <span class="fear-skull active">💀</span>
+              <span class="fear-skull active">💀</span>
+            </div>
+          </div>
+        </div>
+        <div class="art-num">09</div>
+      </div>
+
+      <!-- Card 10 -->
+      <div class="art-card">
+        <div class="art-frame">
+          <div class="art-placeholder">
+            🧟
+            <!-- <img src="рисунок10.jpg" alt=""> -->
+          </div>
+          <div class="art-anim anim-eyes"></div>
+          <div class="art-overlay">
+            <div class="art-title">Восстание мертвецов</div>
+            <div class="art-scene">Из земли тянутся руки. Сцена из любимого хоррора.</div>
+            <div class="art-fear">
+              <span class="fear-label">Страх:</span>
+              <span class="fear-skull active">💀</span>
+              <span class="fear-skull active">💀</span>
+              <span class="fear-skull active">💀</span>
+              <span class="fear-skull active">💀</span>
+              <span class="fear-skull">💀</span>
+            </div>
+          </div>
+        </div>
+        <div class="art-num">10</div>
+      </div>
+
+      <!-- Card 11 -->
+      <div class="art-card">
+        <div class="art-frame">
+          <div class="art-placeholder">
+            🕯️
+            <!-- <img src="рисунок11.jpg" alt=""> -->
+          </div>
+          <div class="art-anim anim-pulse"></div>
+          <div class="art-overlay">
+            <div class="art-title">Свеча не гаснет</div>
+            <div class="art-scene">Одинокая свеча в пустой комнате. Окна нет. Двери нет. Откуда сквозняк?</div>
+            <div class="art-fear">
+              <span class="fear-label">Страх:</span>
+              <span class="fear-skull active">💀</span>
+              <span class="fear-skull active">💀</span>
+              <span class="fear-skull active">💀</span>
+              <span class="fear-skull">💀</span>
+              <span class="fear-skull">💀</span>
+            </div>
+          </div>
+        </div>
+        <div class="art-num">11</div>
+      </div>
+
+      <!-- Card 12 -->
+      <div class="art-card">
+        <div class="art-frame">
+          <div class="art-placeholder">
+            🐺
+            <!-- <img src="рисунок12.jpg" alt=""> -->
+          </div>
+          <div class="art-anim anim-blood"></div>
+          <div class="art-overlay">
+            <div class="art-title">Вой под луной</div>
+            <div class="art-scene">Оборотень на скале. Глаза горят. Вой слышен даже через экран.</div>
+            <div class="art-fear">
+              <span class="fear-label">Страх:</span>
+              <span class="fear-skull active">💀</span>
+              <span class="fear-skull active">💀</span>
+              <span class="fear-skull active">💀</span>
+              <span class="fear-skull active">💀</span>
+              <span class="fear-skull active">💀</span>
+            </div>
+          </div>
+        </div>
+        <div class="art-num">12</div>
+      </div>
+
+    </div><!-- gallery-grid -->
+    </div><!-- gallery-track-wrap -->
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="about-inner">
+    <div class="about-portrait">
+      <div class="about-portrait-emoji">🎨</div>
+      <img src="pictures/author.jpg" alt="Данил">
+      <div class="about-portrait-hint">Фото автора</div>
+      <!-- <img src="фото_данила.jpg" alt="Данил"> -->
+    </div>
+    <div>
+      <div class="about-tag">// Об авторе</div>
+      <h2 class="about-title">Данил<br>Художник тьмы</h2>
+      <p class="about-text">Ему 9 лет, он учится в 3 классе — и уже создает работы, которые заставляют замирать. Данил рисует то, что другие дети боятся даже представить: темные замки, светящиеся глаза, сцены из любимых фильмов ужасов.</p>
+      <p class="about-text">Говорит, что страшные рисунки — это не страшно. <br>
+        Это интересно.</p>
+      <div class="about-facts">
+        <div class="about-fact">
+          <div class="fact-icon">🎬</div>
+          <div>
+            <div class="fact-title">Вдохновение</div>
+            <div class="fact-desc">Классические фильмы ужасов и их атмосфера</div>
+          </div>
+        </div>
+        <div class="about-fact">
+          <div class="fact-icon">✏️</div>
+          <div>
+            <div class="fact-title">Инструменты</div>
+            <div class="fact-desc">Карандаш, фломастеры, иногда акварель</div>
+          </div>
+        </div>
+        <div class="about-fact">
+          <div class="fact-icon">🏫</div>
+          <div>
+            <div class="fact-title">Проект</div>
+            <div class="fact-desc">Школьный IT-проект · 3 класс · 2026</div>
+          </div>
+        </div>
+        <div class="about-fact">
+          <div class="fact-icon">🌟</div>
+          <div>
+            <div class="fact-title">Мечта</div>
+            <div class="fact-desc">Нарисовать обложку для настоящего фильма ужасов</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSPIRATION FILMS -->
+<section class="films-section" id="films">
+  <div class="films-inner">
+    <div class="films-header">
+      <h2>Вдохновение</h2>
+      <p>Фильмы, которые вдохновили эти рисунки</p>
+    </div>
+    <div class="films-grid">
+      <div class="film-card">
+        <span class="film-poster"> 😱 🔪 </span>
+        <div class="film-title">Крик</div>
+        <div class="film-year">1996</div>
+        <div class="film-inspired">→ Рисунок #01</div>
+      </div>
+      <div class="film-card">
+        <span class="film-poster"> 🎈 🤡 </span>
+        <div class="film-title">Оно</div>
+        <div class="film-year">2017</div>
+        <div class="film-inspired">→ Рисунок #05</div>
+      </div>
+      <div class="film-card">
+        <span class="film-poster">🚲🧇🌀</span>
+        <div class="film-title">Очень странные дела</div>
+        <div class="film-year">2016</div>
+        <div class="film-inspired">→ Рисунок #06</div>
+      </div>
+      <div class="film-card">
+        <span class="film-poster">🏕️🌙🔪🎭</span>
+        <div class="film-title">Пятница 13</div>
+        <div class="film-year">1980</div>
+        <div class="film-inspired">→ Рисунок #10</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">DANIL · ART</div>
+  <p>Школьный IT-проект · 3 класс · 2026</p>
+  <p>12 работ · 12 страхов · 1 художник</p>
+</footer>
+
+<script>
+  // ===== CURSOR FLASHLIGHT =====
+  const light = document.getElementById('cursorLight');
+  const dot = document.getElementById('cursorDot');
+
+  document.addEventListener('mousemove', e => {
+    light.style.left = e.clientX + 'px';
+    light.style.top = e.clientY + 'px';
+    dot.style.left = e.clientX + 'px';
+    dot.style.top = e.clientY + 'px';
+  });
+
+  if ('ontouchstart' in window) {
+    light.style.display = 'none';
+    dot.style.display = 'none';
+    document.body.style.cursor = 'auto';
+  }
+
+  // ===== BLOOD DRIPS =====
+  const dripsContainer = document.getElementById('bloodDrips');
+  for (let i = 0; i < 14; i++) {
+    const drip = document.createElement('div');
+    drip.className = 'drip';
+    drip.style.cssText = `
+      left: ${5 + i * 7}%;
+      width: ${2 + Math.random() * 4}px;
+      animation-duration: ${3 + Math.random() * 5}s;
+      animation-delay: ${Math.random() * 6}s;
+    `;
+    dripsContainer.appendChild(drip);
+  }
+
+  // ===== CINEMA GALLERY =====
+  const track = document.getElementById('galleryTrack');
+  const counter = document.getElementById('galleryNum');
+  const cards = track.querySelectorAll('.art-card');
+  const total = cards.length;
+  let activeIndex = 0;
+
+  function setActive(index) {
+    activeIndex = Math.max(0, Math.min(index, total - 1));
+    cards.forEach((c, i) => c.classList.toggle('active', i === activeIndex));
+    counter.textContent = activeIndex + 1;
+    // scroll card into center
+    const card = cards[activeIndex];
+    const trackRect = track.getBoundingClientRect();
+    const cardRect = card.getBoundingClientRect();
+    const offset = cardRect.left - trackRect.left - (trackRect.width - cardRect.width) / 2 + track.scrollLeft;
+    track.scrollTo({ left: offset, behavior: 'smooth' });
+  }
+
+  // Click card to activate
+  cards.forEach((card, i) => {
+    card.addEventListener('click', () => setActive(i));
+  });
+
+  // Keyboard arrows
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') scrollGallery(1);
+    if (e.key === 'ArrowLeft')  scrollGallery(-1);
+  });
+
+  function scrollGallery(dir) {
+    setActive(activeIndex + dir);
+  }
+
+  // Detect scroll / swipe → update active
+  let scrollTimeout;
+  track.addEventListener('scroll', () => {
+    clearTimeout(scrollTimeout);
+    scrollTimeout = setTimeout(() => {
+      const trackCenter = track.scrollLeft + track.clientWidth / 2;
+      let closest = 0, closestDist = Infinity;
+      cards.forEach((card, i) => {
+        const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+        const dist = Math.abs(cardCenter - trackCenter);
+        if (dist < closestDist) { closestDist = dist; closest = i; }
+      });
+      if (closest !== activeIndex) {
+        activeIndex = closest;
+        cards.forEach((c, i) => c.classList.toggle('active', i === activeIndex));
+        counter.textContent = activeIndex + 1;
+      }
+    }, 80);
+  });
+
+  // Drag-to-scroll
+  let isDragging = false, startX, startScroll;
+  track.addEventListener('mousedown', e => {
+    isDragging = true; startX = e.pageX; startScroll = track.scrollLeft;
+    track.style.scrollBehavior = 'auto';
+  });
+  document.addEventListener('mousemove', e => {
+    if (!isDragging) return;
+    track.scrollLeft = startScroll - (e.pageX - startX);
+  });
+  document.addEventListener('mouseup', () => {
+    isDragging = false;
+    track.style.scrollBehavior = 'smooth';
+  });
+
+  // Init first card active
+  setActive(0);
+
+  // ===== SCROLL REVEAL for other sections =====
+  const revealEls = document.querySelectorAll('.film-card, .about-fact');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }, 80 * (i % 6));
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  revealEls.forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(32px)';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
